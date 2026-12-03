@@ -44,11 +44,10 @@ button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid
 <div class="calendar" id="calendar"></div><div class="detail" id="detail"></div>
 </section>
 <section id="routineView" class="panel hidden">
-<h2 style="margin-top:0">Tus rutinas</h2>
-<div class="routine"><h3>Rutina A · cuerpo completo</h3><div class="small">Control y técnica</div><ul><li>Flexiones contra la pared o apoyando rodillas: 6–8</li><li>Dead bug: 6 por lado</li><li>Sentadillas cómodas: 8–10</li><li>Plancha corta: 10–15 segundos</li></ul></div>
-<div class="routine"><h3>Rutina B · estabilidad</h3><div class="small">Movimiento suave y fuerza general</div><ul><li>Flexiones adaptadas: 6–8</li><li>Bird dog: 6 por lado</li><li>Puente de glúteos: 8–10</li><li>Movilidad de hombros: 30 segundos</li></ul></div>
-<div class="routine"><h3>Días de actividad suave</h3><ul><li>Caminata tranquila, movilidad o estiramientos cómodos durante 10–20 minutos.</li></ul></div>
+<h2 style="margin-top:0">Lo que toca hoy</h2>
+<div id="routineContent" class="routine"></div>
 <p class="note">Hacé una vuelta al principio. Si te resulta cómodo, podés hacer otra. Descansá entre ejercicios. La técnica importa más que la cantidad.</p>
+<p class="note">Para ver la rutina de otro día, elegí ese día en el Calendario.</p>
 </section>
 <section id="statsView" class="panel hidden">
 <h2 style="margin-top:0">Tus estadísticas</h2>
@@ -85,9 +84,21 @@ function updateProgress(){
  document.getElementById("count").textContent=n;document.getElementById("percent").textContent=p+"% completado";document.getElementById("fill").style.width=p+"%";
  document.getElementById("statDone").textContent=n;document.getElementById("statStreak").textContent=streak();document.getElementById("statPercent").textContent=p+"%";
 }
+function renderRoutine(){
+ const box=document.getElementById("routineContent");
+ const task=tasks[selected];
+ const routines={
+  "Rutina A":'<h3>Rutina A · cuerpo completo</h3><div class="small">Control y técnica</div><ul><li>Flexiones contra la pared o apoyando rodillas: 6–8</li><li>Dead bug: 6 por lado</li><li>Sentadillas cómodas: 8–10</li><li>Plancha corta: 10–15 segundos</li></ul>',
+  "Rutina B":'<h3>Rutina B · estabilidad</h3><div class="small">Movimiento suave y fuerza general</div><ul><li>Flexiones adaptadas: 6–8</li><li>Bird dog: 6 por lado</li><li>Puente de glúteos: 8–10</li><li>Movilidad de hombros: 30 segundos</li></ul>',
+  "Actividad suave":'<h3>Actividad suave</h3><ul><li>Caminata tranquila, movilidad o estiramientos cómodos durante 10–20 minutos.</li></ul>',
+  "Descanso":'<h3>Hoy toca descansar</h3><p class="note">No hagas la Rutina A ni la B. Dejá que el cuerpo se recupere.</p>',
+  "Evaluación tranquila":'<h3>Cierre del plan</h3><p class="note">Hoy no hace falta hacer una prueba intensa. Revisá cómo te sentís y qué ejercicios te resultaron cómodos.</p>'
+ };
+ box.innerHTML=routines[task]||'<h3>'+task+'</h3>';
+}
 function render(){
  cal.innerHTML='<div class="dow">J</div><div class="dow">V</div><div class="dow">S</div><div class="dow">D</div><div class="dow">L</div><div class="dow">M</div><div class="dow">X</div>';
- dates.forEach((d,i)=>{let b=document.createElement("button");b.className="day"+(completed.has(i)?" done":"")+(selected===i?" selected":"")+(tasks[i]==="Descanso"?" rest":"");b.innerHTML=d.getDate()+(completed.has(i)?"<small>✓</small>":"<small>"+(tasks[i]==="Actividad suave"?"◦":"")+"</small>");b.setAttribute("aria-label","Día "+(i+1));b.onclick=()=>{selected=i;render();};cal.appendChild(b);});
+ dates.forEach((d,i)=>{let b=document.createElement("button");b.className="day"+(completed.has(i)?" done":"")+(selected===i?" selected":"")+(tasks[i]==="Descanso"?" rest":"");b.innerHTML=d.getDate()+(completed.has(i)?"<small>✓</small>":"<small>"+(tasks[i]==="Actividad suave"?"◦":"")+"</small>");b.setAttribute("aria-label","Día "+(i+1));b.onclick=()=>{selected=i;render();renderRoutine();};cal.appendChild(b);});
  let d=dates[selected],label=d.toLocaleDateString("es-AR",{day:"numeric",month:"long"}),already=completed.has(selected);
  let checks=muscleNames.map(m=>`<label class="checkrow"><input type="checkbox" data-muscle="${m}" ${((muscleLog[selected]||[]).includes(m))?"checked":""}> ${m} trabajado</label>`).join("");
  detail.innerHTML=`<h3>Día ${selected+1} · ${label}</h3><p>${tasks[selected]}</p>${checks}<button class="btn primary" id="toggle" style="width:100%;margin-top:10px">${already?"Día completado ✓":"Marcar día completado"}</button>${already?'<button class="btn" id="undo" style="width:100%;margin-top:8px">Desmarcar día</button>':''}`;
@@ -95,6 +106,7 @@ function render(){
  document.getElementById("toggle").onclick=()=>{completed.add(selected);save();render();};
  if(already)document.getElementById("undo").onclick=()=>{completed.delete(selected);save();render();};
  updateProgress();
+ renderRoutine();
 }
 function renderMuscleStats(){
  let el=document.getElementById("muscleStats");el.innerHTML="";
@@ -103,7 +115,7 @@ function renderMuscleStats(){
 const views=["calendarView","routineView","statsView","reminderView"],tabs=["calTab","routineTab","statsTab","reminderTab"];
 function show(which){views.forEach(v=>document.getElementById(v).classList.toggle("hidden",v!==which));tabs.forEach((t,i)=>document.getElementById(t).classList.toggle("active",views[i]===which));}
 document.getElementById("calTab").onclick=()=>show("calendarView");
-document.getElementById("routineTab").onclick=()=>show("routineView");
+document.getElementById("routineTab").onclick=()=>{renderRoutine();show("routineView");};
 document.getElementById("statsTab").onclick=()=>{show("statsView");renderMuscleStats();};
 document.getElementById("reminderTab").onclick=()=>show("reminderView");
 function checkReminder(){
