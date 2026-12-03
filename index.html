@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<title>Training 30 Days</title>
+<title>Training · 30 días</title>
 <style>
-:root{--bg:#080d18;--panel:#111e31;--panel2:#162943;--blue:#39aaff;--text:#f4f8ff;--muted:#9bb4d0;--line:#29415e}
+:root{--bg:#080d18;--panel:#111e31;--panel2:#162943;--blue:#39aaff;--text:#f4f8ff;--muted:#9bb4d0;--line:#29415e;--green:#42d69a}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1424,#05080f);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
 main{max-width:620px;margin:auto;padding:20px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 20px}
 h1{font-size:25px;letter-spacing:1.5px;margin:0}.sub{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:2px}
@@ -14,15 +14,18 @@ h1{font-size:25px;letter-spacing:1.5px;margin:0}.sub{color:var(--blue);font-size
 .small{color:var(--muted);font-size:12px}.progressnum{font-size:34px;font-weight:800;color:var(--blue);margin:5px 0}
 .track{height:10px;border-radius:20px;background:#26384f;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#167ac8,#59c5ff);transition:width .2s}
 .goals{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.goal{background:var(--panel2);border-radius:12px;text-align:center;padding:13px 5px;font-size:13px}.goal b{display:block;color:var(--blue);font-size:21px;margin-bottom:4px}
-.tabs{display:flex;gap:8px;margin:15px 0}.tabs button{flex:1}.btn{border:1px solid #345577;background:#142943;color:#eaf5ff;padding:11px 14px;border-radius:11px;font-weight:700;font-size:14px}.btn.active,.btn.primary{background:#087ac2;border-color:#39aaff;color:white}
+.tabs{display:flex;gap:8px;margin:15px 0;flex-wrap:wrap}.tabs button{flex:1;min-width:100px}.btn{border:1px solid #345577;background:#142943;color:#eaf5ff;padding:11px 14px;border-radius:11px;font-weight:700;font-size:14px}
+.btn.active,.btn.primary{background:#087ac2;border-color:#39aaff;color:white}.btn:disabled{opacity:.5}
 .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.dow{text-align:center;color:var(--muted);font-size:12px;padding:5px 0}
 .day{min-height:53px;border:1px solid #263d59;background:#142238;color:white;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700}
 .day small{font-size:10px;color:#7ebbe9}.day.selected{outline:2px solid var(--blue);background:#183b5e}.day.done{background:#075b89;border-color:#28a8ef}.day.rest{opacity:.75}
-.detail{background:#12243b;border-radius:13px;padding:14px;margin-top:14px}.detail h3{margin:0 0 4px;color:#63bfff}.detail p{margin:0 0 12px;color:var(--muted);font-size:13px}
-ul{padding-left:20px;line-height:1.9;margin:8px 0}.routine{background:#12243b;border-radius:14px;padding:15px;margin:12px 0}.routine h3{color:var(--blue);margin:0 0 7px}
-button{cursor:pointer}button:focus-visible{outline:2px solid white;outline-offset:2px}
-footer{text-align:center;color:#7893b1;font-size:11px;margin:24px 0 0}
-.hidden{display:none}
+.detail,.routine{background:#12243b;border-radius:13px;padding:14px;margin-top:14px}.detail h3,.routine h3{margin:0 0 4px;color:#63bfff}.detail p{margin:0 0 12px;color:var(--muted);font-size:13px}
+ul{padding-left:20px;line-height:1.9;margin:8px 0}.routine{padding:15px;margin:12px 0}.routine h3{margin-bottom:7px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#142943;border:1px solid #29415e;border-radius:12px;padding:12px 8px;text-align:center}.stat strong{display:block;color:var(--blue);font-size:23px}.stat span{font-size:11px;color:var(--muted)}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}input[type=time]{background:#0b1728;color:white;border:1px solid #345577;border-radius:9px;padding:10px;font:inherit;width:100%}
+.checkrow{display:flex;align-items:center;gap:9px;background:#142943;border:1px solid #29415e;border-radius:10px;padding:10px;margin:7px 0}.checkrow input{accent-color:#159be9;width:18px;height:18px}
+.note{font-size:12px;color:var(--muted);line-height:1.5}footer{text-align:center;color:#7893b1;font-size:11px;margin:24px 0 0}.hidden{display:none}
+button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -33,40 +36,94 @@ footer{text-align:center;color:#7893b1;font-size:11px;margin:24px 0 0}
 <div class="track"><div class="fill" id="fill"></div></div><div class="small" id="percent" style="margin-top:8px">0% completado</div>
 </section>
 <div class="goals"><div class="goal"><b>◈</b>Abdomen</div><div class="goal"><b>✦</b>Pecho</div><div class="goal"><b>⬟</b>Brazos</div></div>
-<div class="tabs"><button class="btn active" id="calTab">Calendario</button><button class="btn" id="routineTab">Rutinas</button></div>
+<div class="tabs">
+<button class="btn active" id="calTab">Calendario</button><button class="btn" id="routineTab">Rutinas</button><button class="btn" id="statsTab">Estadísticas</button><button class="btn" id="reminderTab">Recordatorios</button>
+</div>
 <section id="calendarView" class="panel">
-<div style="font-weight:800;margin-bottom:12px">DICIEMBRE 2026 / ENERO 2027</div>
-<div class="calendar" id="calendar"></div>
-<div class="detail" id="detail"></div>
+<div style="font-weight:800;margin-bottom:12px" id="monthTitle">TU CALENDARIO</div>
+<div class="calendar" id="calendar"></div><div class="detail" id="detail"></div>
 </section>
 <section id="routineView" class="panel hidden">
 <h2 style="margin-top:0">Tus rutinas</h2>
-<div class="routine"><h3>Rutina A</h3><div class="small">Abdomen, pecho y piernas</div><ul><li>Flexiones adaptadas: 6–8</li><li>Plancha: 15 segundos</li><li>Dead bug: 8 por lado</li><li>Sentadillas: 10</li></ul></div>
-<div class="routine"><h3>Rutina B</h3><div class="small">Abdomen, brazos y estabilidad</div><ul><li>Flexiones adaptadas: 6–8</li><li>Bird dog: 8 por lado</li><li>Plancha lateral: 10 segundos por lado</li><li>Movilidad de hombros</li></ul></div>
-<p class="small">Hacé una o dos vueltas según cómo te sientas. Descansá entre ejercicios y detenete si sentís dolor.</p>
+<div class="routine"><h3>Rutina A · cuerpo completo</h3><div class="small">Control y técnica</div><ul><li>Flexiones contra la pared o apoyando rodillas: 6–8</li><li>Dead bug: 6 por lado</li><li>Sentadillas cómodas: 8–10</li><li>Plancha corta: 10–15 segundos</li></ul></div>
+<div class="routine"><h3>Rutina B · estabilidad</h3><div class="small">Movimiento suave y fuerza general</div><ul><li>Flexiones adaptadas: 6–8</li><li>Bird dog: 6 por lado</li><li>Puente de glúteos: 8–10</li><li>Movilidad de hombros: 30 segundos</li></ul></div>
+<div class="routine"><h3>Días de actividad suave</h3><ul><li>Caminata tranquila, movilidad o estiramientos cómodos durante 10–20 minutos.</li></ul></div>
+<p class="note">Hacé una vuelta al principio. Si te resulta cómodo, podés hacer otra. Descansá entre ejercicios. La técnica importa más que la cantidad.</p>
+</section>
+<section id="statsView" class="panel hidden">
+<h2 style="margin-top:0">Tus estadísticas</h2>
+<div class="stats">
+<div class="stat"><strong id="statDone">0</strong><span>DÍAS MARCADOS</span></div>
+<div class="stat"><strong id="statStreak">0</strong><span>RACHA ACTUAL</span></div>
+<div class="stat"><strong id="statPercent">0%</strong><span>PROGRESO</span></div>
+</div>
+<h3 style="color:var(--blue);margin-bottom:5px">Registro de grupos</h3>
+<p class="note">Marcá qué zonas trabajaste en cada sesión. No hace falta entrenarlas todas el mismo día.</p>
+<div id="muscleStats"></div>
+</section>
+<section id="reminderView" class="panel hidden">
+<h2 style="margin-top:0">Recordatorio diario</h2>
+<p class="note">Elegí una hora para recibir un aviso mientras esta página esté abierta en el navegador.</p>
+<label for="reminderTime">Hora del recordatorio</label><input id="reminderTime" type="time" value="18:00">
+<button class="btn primary" id="enableReminder" style="width:100%;margin-top:12px">Activar recordatorio</button>
+<p id="reminderStatus" class="note" aria-live="polite">Los avisos dependen de los permisos del navegador.</p>
 </section>
 <footer>INICIO · 03/12/2026 &nbsp; • &nbsp; META · 01/01/2027<br>Comé variado, descansá y entrená sin exigirte de más.</footer>
 </main>
 <script>
-const tasks=["Rutina A","Descanso","Rutina B","Descanso","Rutina A","Actividad suave","Descanso","Rutina B","Descanso","Rutina A","Descanso","Rutina B","Actividad suave","Descanso","Rutina A","Descanso","Rutina B","Descanso","Rutina A","Actividad suave","Descanso","Rutina B","Descanso","Rutina A","Descanso","Rutina B","Actividad suave","Descanso","Rutina A","Evaluación de fuerza"];
+const tasks=["Rutina A","Descanso","Rutina B","Descanso","Rutina A","Actividad suave","Descanso","Rutina B","Descanso","Rutina A","Descanso","Rutina B","Actividad suave","Descanso","Rutina A","Descanso","Rutina B","Descanso","Rutina A","Actividad suave","Descanso","Rutina B","Descanso","Rutina A","Descanso","Rutina B","Actividad suave","Descanso","Rutina A","Evaluación tranquila"];
 const dates=Array.from({length:30},(_,i)=>new Date(2026,11,3+i));
+const muscleNames=["Abdomen","Pecho","Brazos"];
 let completed=new Set(JSON.parse(localStorage.getItem("training30_done")||"[]"));
-let selected=0;
+let muscleLog=JSON.parse(localStorage.getItem("training30_muscles")||"{}");
+let selected=0, reminderTimer=null;
 const cal=document.getElementById("calendar"),detail=document.getElementById("detail");
-function save(){localStorage.setItem("training30_done",JSON.stringify([...completed]));}
-function updateProgress(){let n=completed.size;document.getElementById("count").textContent=n;document.getElementById("percent").textContent=Math.round(n/30*100)+"% completado";document.getElementById("fill").style.width=(n/30*100)+"%";}
-function render(){
-cal.innerHTML='<div class="dow">J</div><div class="dow">V</div><div class="dow">S</div><div class="dow">D</div><div class="dow">L</div><div class="dow">M</div><div class="dow">X</div>';
-dates.forEach((d,i)=>{let b=document.createElement("button");b.className="day"+(completed.has(i)?" done":"")+(selected===i?" selected":"")+(tasks[i]==="Descanso"?" rest":"");b.innerHTML=d.getDate()+(completed.has(i)?"<small>✓</small>":"<small>"+(tasks[i]==="Entrenamiento"?"●":tasks[i]==="Actividad suave"?"◦":"")+"</small>");b.setAttribute("aria-label","Día "+(i+1));b.onclick=()=>{selected=i;render();};cal.appendChild(b);});
-let d=dates[selected],label=d.toLocaleDateString("es-AR",{day:"numeric",month:"long"});
-let already=completed.has(selected);
-detail.innerHTML=`<h3>Día ${selected+1} · ${label}</h3><p>${tasks[selected]}</p><button class="btn primary" id="toggle" style="width:100%" ${already?'':' '}>${already?"Día completado ✓":"Marcar día completado"}</button>${already?'<button class="btn" id="undo" style="width:100%;margin-top:8px">Desmarcar día</button>':''}`;
-document.getElementById("toggle").onclick=()=>{completed.add(selected);save();render();updateProgress();};
-if(already)document.getElementById("undo").onclick=()=>{completed.delete(selected);save();render();updateProgress();};
-updateProgress();
+function save(){localStorage.setItem("training30_done",JSON.stringify([...completed]));localStorage.setItem("training30_muscles",JSON.stringify(muscleLog));}
+function streak(){let n=0;for(let i=29;i>=0;i--){if(completed.has(i))n++;else if(n>0)break;}return n;}
+function updateProgress(){
+ let n=completed.size,p=Math.round(n/30*100);
+ document.getElementById("count").textContent=n;document.getElementById("percent").textContent=p+"% completado";document.getElementById("fill").style.width=p+"%";
+ document.getElementById("statDone").textContent=n;document.getElementById("statStreak").textContent=streak();document.getElementById("statPercent").textContent=p+"%";
 }
-document.getElementById("calTab").onclick=()=>{document.getElementById("calendarView").classList.remove("hidden");document.getElementById("routineView").classList.add("hidden");document.getElementById("calTab").classList.add("active");document.getElementById("routineTab").classList.remove("active");};
-document.getElementById("routineTab").onclick=()=>{document.getElementById("routineView").classList.remove("hidden");document.getElementById("calendarView").classList.add("hidden");document.getElementById("routineTab").classList.add("active");document.getElementById("calTab").classList.remove("active");};
-render();
+function render(){
+ cal.innerHTML='<div class="dow">J</div><div class="dow">V</div><div class="dow">S</div><div class="dow">D</div><div class="dow">L</div><div class="dow">M</div><div class="dow">X</div>';
+ dates.forEach((d,i)=>{let b=document.createElement("button");b.className="day"+(completed.has(i)?" done":"")+(selected===i?" selected":"")+(tasks[i]==="Descanso"?" rest":"");b.innerHTML=d.getDate()+(completed.has(i)?"<small>✓</small>":"<small>"+(tasks[i]==="Actividad suave"?"◦":"")+"</small>");b.setAttribute("aria-label","Día "+(i+1));b.onclick=()=>{selected=i;render();};cal.appendChild(b);});
+ let d=dates[selected],label=d.toLocaleDateString("es-AR",{day:"numeric",month:"long"}),already=completed.has(selected);
+ let checks=muscleNames.map(m=>`<label class="checkrow"><input type="checkbox" data-muscle="${m}" ${((muscleLog[selected]||[]).includes(m))?"checked":""}> ${m} trabajado</label>`).join("");
+ detail.innerHTML=`<h3>Día ${selected+1} · ${label}</h3><p>${tasks[selected]}</p>${checks}<button class="btn primary" id="toggle" style="width:100%;margin-top:10px">${already?"Día completado ✓":"Marcar día completado"}</button>${already?'<button class="btn" id="undo" style="width:100%;margin-top:8px">Desmarcar día</button>':''}`;
+ detail.querySelectorAll("[data-muscle]").forEach(c=>c.onchange=()=>{let arr=muscleLog[selected]||[];muscleLog[selected]=c.checked?[...new Set([...arr,c.dataset.muscle])]:arr.filter(x=>x!==c.dataset.muscle);save();renderMuscleStats();});
+ document.getElementById("toggle").onclick=()=>{completed.add(selected);save();render();};
+ if(already)document.getElementById("undo").onclick=()=>{completed.delete(selected);save();render();};
+ updateProgress();
+}
+function renderMuscleStats(){
+ let el=document.getElementById("muscleStats");el.innerHTML="";
+ muscleNames.forEach(m=>{let count=Object.values(muscleLog).filter(a=>a.includes(m)).length;let div=document.createElement("div");div.className="checkrow";div.innerHTML=`<span style="flex:1">${m}</span><strong style="color:var(--blue)">${count}</strong><span class="small">sesiones</span>`;el.appendChild(div);});
+}
+const views=["calendarView","routineView","statsView","reminderView"],tabs=["calTab","routineTab","statsTab","reminderTab"];
+function show(which){views.forEach(v=>document.getElementById(v).classList.toggle("hidden",v!==which));tabs.forEach((t,i)=>document.getElementById(t).classList.toggle("active",views[i]===which));}
+document.getElementById("calTab").onclick=()=>show("calendarView");
+document.getElementById("routineTab").onclick=()=>show("routineView");
+document.getElementById("statsTab").onclick=()=>{show("statsView");renderMuscleStats();};
+document.getElementById("reminderTab").onclick=()=>show("reminderView");
+function checkReminder(){
+ let t=localStorage.getItem("training30_reminder");if(!t)return;
+ const now=new Date(),[h,m]=t.split(":").map(Number);
+ if(now.getHours()===h&&now.getMinutes()===m&&now.getSeconds()<10&&localStorage.getItem("training30_lastNotice")!==now.toDateString()){
+  localStorage.setItem("training30_lastNotice",now.toDateString());
+  if("Notification" in window&&Notification.permission==="granted")new Notification("Training · 30 días",{body:"¡Hora de tu actividad! Recordá respetar los descansos."});
+ }
+}
+document.getElementById("enableReminder").onclick=async()=>{
+ let t=document.getElementById("reminderTime").value;if(!t){document.getElementById("reminderStatus").textContent="Elegí una hora.";return;}
+ if(!("Notification" in window)){document.getElementById("reminderStatus").textContent="Este navegador no permite notificaciones.";return;}
+ let permission=Notification.permission;if(permission!=="granted")permission=await Notification.requestPermission();
+ if(permission==="granted"){localStorage.setItem("training30_reminder",t);document.getElementById("reminderStatus").textContent="Recordatorio activado para las "+t+". La página debe permanecer abierta para avisarte.";}
+ else document.getElementById("reminderStatus").textContent="No se concedió permiso. Podés activar las notificaciones desde los ajustes del navegador.";
+};
+document.getElementById("reminderTime").value=localStorage.getItem("training30_reminder")||"18:00";
+if(localStorage.getItem("training30_reminder"))document.getElementById("reminderStatus").textContent="Hora guardada: "+localStorage.getItem("training30_reminder")+". Mantené la página abierta para recibir el aviso.";
+setInterval(checkReminder,10000);
+render();renderMuscleStats();
 </script>
 </body></html>
