@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>Training 30 Days</title>
+<style>
+:root{--bg:#080d18;--panel:#111e31;--panel2:#162943;--blue:#39aaff;--text:#f4f8ff;--muted:#9bb4d0;--line:#29415e}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1424,#05080f);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:620px;margin:auto;padding:20px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 20px}
+h1{font-size:25px;letter-spacing:1.5px;margin:0}.sub{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:2px}
+.icon{font-size:30px;color:var(--blue)}.panel{background:var(--panel);border:1px solid #203653;border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 10px 30px #0005}
+.small{color:var(--muted);font-size:12px}.progressnum{font-size:34px;font-weight:800;color:var(--blue);margin:5px 0}
+.track{height:10px;border-radius:20px;background:#26384f;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#167ac8,#59c5ff);transition:width .2s}
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.goal{background:var(--panel2);border-radius:12px;text-align:center;padding:13px 5px;font-size:13px}.goal b{display:block;color:var(--blue);font-size:21px;margin-bottom:4px}
+.tabs{display:flex;gap:8px;margin:15px 0}.tabs button{flex:1}.btn{border:1px solid #345577;background:#142943;color:#eaf5ff;padding:11px 14px;border-radius:11px;font-weight:700;font-size:14px}.btn.active,.btn.primary{background:#087ac2;border-color:#39aaff;color:white}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.dow{text-align:center;color:var(--muted);font-size:12px;padding:5px 0}
+.day{min-height:53px;border:1px solid #263d59;background:#142238;color:white;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700}
+.day small{font-size:10px;color:#7ebbe9}.day.selected{outline:2px solid var(--blue);background:#183b5e}.day.done{background:#075b89;border-color:#28a8ef}.day.rest{opacity:.75}
+.detail{background:#12243b;border-radius:13px;padding:14px;margin-top:14px}.detail h3{margin:0 0 4px;color:#63bfff}.detail p{margin:0 0 12px;color:var(--muted);font-size:13px}
+ul{padding-left:20px;line-height:1.9;margin:8px 0}.routine{background:#12243b;border-radius:14px;padding:15px;margin:12px 0}.routine h3{color:var(--blue);margin:0 0 7px}
+button{cursor:pointer}button:focus-visible{outline:2px solid white;outline-offset:2px}
+footer{text-align:center;color:#7893b1;font-size:11px;margin:24px 0 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div><h1>TRAINING</h1><div class="sub">30 DAYS CHALLENGE</div></div><div class="icon">✦</div></header>
+<section class="panel">
+<div class="small">TU PROGRESO</div><div class="progressnum"><span id="count">0</span><span style="font-size:19px;color:white"> / 30 días</span></div>
+<div class="track"><div class="fill" id="fill"></div></div><div class="small" id="percent" style="margin-top:8px">0% completado</div>
+</section>
+<div class="goals"><div class="goal"><b>◈</b>Abdomen</div><div class="goal"><b>✦</b>Pecho</div><div class="goal"><b>⬟</b>Brazos</div></div>
+<div class="tabs"><button class="btn active" id="calTab">Calendario</button><button class="btn" id="routineTab">Rutinas</button></div>
+<section id="calendarView" class="panel">
+<div style="font-weight:800;margin-bottom:12px">DICIEMBRE 2026 / ENERO 2027</div>
+<div class="calendar" id="calendar"></div>
+<div class="detail" id="detail"></div>
+</section>
+<section id="routineView" class="panel hidden">
+<h2 style="margin-top:0">Tus rutinas</h2>
+<div class="routine"><h3>Rutina A</h3><div class="small">Abdomen, pecho y piernas</div><ul><li>Flexiones adaptadas: 6–8</li><li>Plancha: 15 segundos</li><li>Dead bug: 8 por lado</li><li>Sentadillas: 10</li></ul></div>
+<div class="routine"><h3>Rutina B</h3><div class="small">Abdomen, brazos y estabilidad</div><ul><li>Flexiones adaptadas: 6–8</li><li>Bird dog: 8 por lado</li><li>Plancha lateral: 10 segundos por lado</li><li>Movilidad de hombros</li></ul></div>
+<p class="small">Hacé una o dos vueltas según cómo te sientas. Descansá entre ejercicios y detenete si sentís dolor.</p>
+</section>
+<footer>INICIO · 03/12/2026 &nbsp; • &nbsp; META · 01/01/2027<br>Comé variado, descansá y entrená sin exigirte de más.</footer>
+</main>
+<script>
+const tasks=["Rutina A","Descanso","Rutina B","Descanso","Rutina A","Actividad suave","Descanso","Rutina B","Descanso","Rutina A","Descanso","Rutina B","Actividad suave","Descanso","Rutina A","Descanso","Rutina B","Descanso","Rutina A","Actividad suave","Descanso","Rutina B","Descanso","Rutina A","Descanso","Rutina B","Actividad suave","Descanso","Rutina A","Evaluación de fuerza"];
+const dates=Array.from({length:30},(_,i)=>new Date(2026,11,3+i));
+let completed=new Set(JSON.parse(localStorage.getItem("training30_done")||"[]"));
+let selected=0;
+const cal=document.getElementById("calendar"),detail=document.getElementById("detail");
+function save(){localStorage.setItem("training30_done",JSON.stringify([...completed]));}
+function updateProgress(){let n=completed.size;document.getElementById("count").textContent=n;document.getElementById("percent").textContent=Math.round(n/30*100)+"% completado";document.getElementById("fill").style.width=(n/30*100)+"%";}
+function render(){
+cal.innerHTML='<div class="dow">J</div><div class="dow">V</div><div class="dow">S</div><div class="dow">D</div><div class="dow">L</div><div class="dow">M</div><div class="dow">X</div>';
+dates.forEach((d,i)=>{let b=document.createElement("button");b.className="day"+(completed.has(i)?" done":"")+(selected===i?" selected":"")+(tasks[i]==="Descanso"?" rest":"");b.innerHTML=d.getDate()+(completed.has(i)?"<small>✓</small>":"<small>"+(tasks[i]==="Entrenamiento"?"●":tasks[i]==="Actividad suave"?"◦":"")+"</small>");b.setAttribute("aria-label","Día "+(i+1));b.onclick=()=>{selected=i;render();};cal.appendChild(b);});
+let d=dates[selected],label=d.toLocaleDateString("es-AR",{day:"numeric",month:"long"});
+let already=completed.has(selected);
+detail.innerHTML=`<h3>Día ${selected+1} · ${label}</h3><p>${tasks[selected]}</p><button class="btn primary" id="toggle" style="width:100%" ${already?'':' '}>${already?"Día completado ✓":"Marcar día completado"}</button>${already?'<button class="btn" id="undo" style="width:100%;margin-top:8px">Desmarcar día</button>':''}`;
+document.getElementById("toggle").onclick=()=>{completed.add(selected);save();render();updateProgress();};
+if(already)document.getElementById("undo").onclick=()=>{completed.delete(selected);save();render();updateProgress();};
+updateProgress();
+}
+document.getElementById("calTab").onclick=()=>{document.getElementById("calendarView").classList.remove("hidden");document.getElementById("routineView").classList.add("hidden");document.getElementById("calTab").classList.add("active");document.getElementById("routineTab").classList.remove("active");};
+document.getElementById("routineTab").onclick=()=>{document.getElementById("routineView").classList.remove("hidden");document.getElementById("calendarView").classList.add("hidden");document.getElementById("routineTab").classList.add("active");document.getElementById("calTab").classList.remove("active");};
+render();
+</script>
+</body></html>
